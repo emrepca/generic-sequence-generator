@@ -2,7 +2,7 @@
 
 A intermediate level task for practicing object-oriented design.
 
-Estimated time to complete the task: 2 hour.
+Estimated time to complete the task: 3 hour.
 
 The task requires .NET 8 SDK installed.
 
