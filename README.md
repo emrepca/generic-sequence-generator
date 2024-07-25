@@ -1,6 +1,6 @@
 # Generic Sequence Generators
 
-A intermediate level task for practicing object-oriented design.
+A intermediate level task for practicing object-oriented programming.
 
 Estimated time to complete the task: 3 hour.
 
@@ -21,7 +21,7 @@ Implement a class library of generators of sequences of elements of various type
 ### 2. Generic Sequence Generator Class
 
 - Create an abstract class `SequenceGenerator<T>` that implements the `ISequenceGenerator<T>` interface.
-- Provide a constructor that takes in initial values for `Previous` and `Current`. Inside the constructor, set the initial values and initialize any necessary variables.
+- Provide a constructor that initializes two first values of the sequence.
 - Implement the properties `Previous` and `Current` with appropriate accessors.
 - Define a public property `Count`, representing the number of elements generated in the sequence. The property should have a public getter and a private setter.
 - Define an abstract method called `GetNext()` that returns an element of type `T` of the specific sequence.
@@ -29,33 +29,33 @@ Implement a class library of generators of sequences of elements of various type
 ### 3. Fibonacci Sequence Generator Class
 
 - Create a class called `FibonacciSequenceGenerator` that inherits from `SequenceGenerator<int>`.
-- Create a constructor for `FibonacciSequenceGenerator` that takes in the initial previous and current values.
+- Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the next Fibonacci number based on the previous and current values. The Fibonacci sequence starts with two initial values (e.g., 0 and 1), and each subsequent number is the sum of the previous two.
 
 ### 4. Integer Sequence Generator Class
 - Create a class called `IntegerSequenceGenerator` that inherits from `SequenceGenerator<int>`.
-- Create a constructor for `IntegerSequenceGenerator` that takes in the initial previous and current values.
+- Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
-  $`x_1 = 1, x_2 = 2, x_{n + 1} = 6 x_n - 8 x_{n - 1}, n = 2, 3, ... ,`$ where `T` - `integer`;
+  $`x_1 = 1, x_2 = 2, x_{n + 1} = 6 x_n - 8 x_{n - 1}, n = 2, 3, ... ,`$.
 
 Data for tests: { 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, ,` n = 10`
 
 ### 5. Double Sequence Generator Class
 - Create a class called `DoubleSequenceGenerator` that inherits from `SequenceGenerator<int>`.
-- Create a constructor for `DoubleSequenceGenerator` that takes in the initial previous and current values.
+- Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
-  $`x_1 = 1, x_2 = 2, x_{n + 1} = x_n +  x_{n - 1} / x_{n}, n = 2, 3, ...,`$ where `T` - `double`.
+  $`x_1 = 1, x_2 = 2, x_{n + 1} = x_n +  x_{n - 1} / x_{n}, n = 2, 3, ...,`$.
 
 Data for tests: {1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834408211, 6.55785277425587, 7.42763417076325, 8.31053343902137},` n = 10`
 
 ### 6. Char Sequence Generator Class
 - Create a class called `CharSequenceGenerator` that inherits from `SequenceGenerator<int>`.
-- Create a constructor for `CharSequenceGenerator` that takes in the initial previous and current values.
+- Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
-  $`x_{n + 1} = (x_n +  x_{n - 1}) % 26 + 'A', n = 2, 3, ...,`$ where `T` - `char`.
+  $`x_1 = a, x_2 = b, x_{n + 1} = (x_n +  x_{n - 1}) % 26 + 'A', n = 2, 3, ...,`$ where `a, b` - `char`.
 
 Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
 
