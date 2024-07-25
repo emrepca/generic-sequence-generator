@@ -67,10 +67,13 @@ Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
 
 
 **Note**
-The solution will not compile until all required types with required methods are declared. For more comfortable development, we recommend that you first declare all the necessary types and create “stub methods” a la
-```
+_The solution will not compile until all required types with required members are declared.  For a smoother development experience, we recommend initially declaring all necessary types and creating "stub methods" as follows:_
+
+```csharp
 public returnType MethodName(parameters list)
 {
-    throw new NotInplementedException();
+    throw new NotImplementedException();
 }
 ```
+
+_This approach allows you to build and run your project incrementally while implementing each method._
