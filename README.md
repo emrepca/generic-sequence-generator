@@ -61,7 +61,7 @@ Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
 
 ### 7. Generic Sequence Generator Class With Delegate
 
-- Using a delegate type to implement a generalized generator of the `n`-first members of a sequence specified by a recurrent formula for elements of type `T` according to the rule
+- Use a delegate type to implement a generalized generator of the `n`-first members of a sequence specified by a recurrent formula for elements of type `T` according to the rule
 
   $`x_1 = a, x_2 = b, x_{n+1}=f(x_n, x_{n - 1}), n = 2, 3, ...`$
 
