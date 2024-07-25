@@ -64,3 +64,13 @@ Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
 - Using a delegate type to implement a generalized generator of the `n`-first members of a sequence specified by a recurrent formula for elements of type `T` according to the rule
 
   $`x_1 = a, x_2 = b, x_{n+1}=f(x_n, x_{n - 1}), n = 2, 3, ...`$
+
+
+**Note**
+The solution will not compile until all required types with required methods are declared. For more comfortable development, we recommend that you first declare all the necessary types and create “stub methods” a la
+```
+public returnType MethodName(parameters list)
+{
+    throw new NotInplementedException();
+}
+```
