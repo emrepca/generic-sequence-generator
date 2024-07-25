@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using NUnit.Framework;
 using System.Reflection;
 
@@ -6,6 +7,18 @@ namespace GenericSequenceGenerator.Tests;
 [TestFixture]
 public class ReflectionTests
 {
+    public static IEnumerable<Type> SequenceGeneratorTypes()
+    {
+        return new List<Type>
+        {
+            typeof(FibonacciSequenceGenerator),
+            typeof(IntegerSequenceGenerator),
+            typeof(DoubleSequenceGenerator),
+            typeof(CharSequenceGenerator),
+            typeof(SequenceGenerator<>)
+        };
+    }
+
     [Test]
     public void ISequenceGenerator_Should_Have_Required_Members()
     {
@@ -18,7 +31,9 @@ public class ReflectionTests
 
         foreach (var property in requiredProperties)
         {
-            Assert.That(properties.Any(p => p.Name == property), $"Property '{property}' is missing in ISequenceGenerator.");
+            Assert.That(
+                properties.Any(p => p.Name == property),
+                $"Property '{property}' is missing in ISequenceGenerator.");
         }
 
         foreach (var property in properties)
@@ -34,14 +49,19 @@ public class ReflectionTests
         var type = typeof(SequenceGenerator<>);
         Assert.That(type.IsAbstract, "SequenceGenerator should be an abstract class.");
         Assert.That(type.IsGenericType, "SequenceGenerator should be an generic class.");
-        Assert.That(type.GetInterface("ISequenceGenerator`1"), Is.Not.Null, "SequenceGenerator should implement 'ISequenceGenerator`1' generic interface.");
+        Assert.That(
+            type.GetInterface("ISequenceGenerator`1"),
+            Is.Not.Null,
+            "SequenceGenerator should implement 'ISequenceGenerator`1' generic interface.");
 
         var properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
         var requiredProperties = new[] { "Previous", "Current", "Count", "Next" };
 
         foreach (var property in requiredProperties)
         {
-            Assert.That(properties.Any(p => p.Name == property), $"Property '{property}' is missing in SequenceGenerator.");
+            Assert.That(
+                properties.Any(p => p.Name == property),
+                $"Property '{property}' is missing in SequenceGenerator.");
         }
 
         foreach (var property in properties)
@@ -51,7 +71,9 @@ public class ReflectionTests
             if (property.Name == "Count")
             {
                 Assert.That(property.CanWrite, $"Property '{property.Name}' can write.");
-                Assert.That(property.SetMethod!.IsPrivate, $"Set accessor of the '{property.Name}' property should be private.");
+                Assert.That(
+                    property.SetMethod!.IsPrivate,
+                    $"Set accessor of the '{property.Name}' property should be private.");
             }
             else
             {
@@ -116,5 +138,55 @@ public class ReflectionTests
 
         Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in DelegateSequenceGenerator.");
         Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in DelegateSequenceGenerator.");
+    }
+
+    [Test]
+    public void DelegateSequenceGenerator_Should_Have_Func_Parameter_In_Gtor()
+    {
+        var type = typeof(DelegateSequenceGenerator<int>);
+        var constructor = type.GetConstructor([typeof(int), typeof(int), typeof(Func<int, int, int>)]);
+
+        Assert.That(constructor, Is.Not.Null, "Constructor with Func<T, T, T> parameter is missing in DelegateSequenceGenerator.");
+        _ = (DelegateSequenceGenerator<int>)constructor!.Invoke(new object[] { 0, 1, (Func<int, int, int>)((a, b) => a + b) });
+    }
+
+    private static void AssertNoArrayOrGenericCollectionFields(Type type)
+    {
+        var fields = type.GetFields(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
+        foreach (var field in fields)
+        {
+            Assert.That(!IsArrayOrGenericCollection(field.FieldType), $"Field of the type {type.Name} should not be an array or any generic collection type.");
+        }
+    }
+
+    [Test, TestCaseSource(nameof(SequenceGeneratorTypes))]
+    public void NoArrayOrGenericCollectionFields_In_SequenceGenerator(Type type)
+    {
+        AssertNoArrayOrGenericCollectionFields(type);
+    }
+
+    private static bool IsArrayOrGenericCollection(Type fieldType)
+    {
+        if (fieldType.IsArray)
+        {
+            return true;
+        }
+
+        if (fieldType.IsGenericType)
+        {
+            var genericTypeDefinition = fieldType.GetGenericTypeDefinition();
+            if (genericTypeDefinition == typeof(List<>) ||
+                genericTypeDefinition == typeof(Dictionary<,>) ||
+                genericTypeDefinition == typeof(HashSet<>) ||
+                genericTypeDefinition == typeof(Queue<>) ||
+                genericTypeDefinition == typeof(Stack<>) ||
+                genericTypeDefinition == typeof(LinkedList<>) ||
+                genericTypeDefinition == typeof(Collection<>))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
