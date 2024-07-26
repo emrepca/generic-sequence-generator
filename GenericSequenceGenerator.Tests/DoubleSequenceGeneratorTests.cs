@@ -1,9 +1,10 @@
+using AntiCheater;
 using NUnit.Framework;
 
 namespace GenericSequenceGenerator.Tests;
 
 [TestFixture]
-public class DoubleSequenceGeneratorTests
+public class DoubleSequenceGeneratorTests() : AntiCheatingTest(CheatingDetectionParams.All)
 {
     [TestCase(10, new double[] { 1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834408211, 6.55785277425587, 7.42763417076325, 8.31053343902137 })]
     public void GetNext_Should_Advance_Generator_In_Third_Sequence(int count, double[] expected)

@@ -1,3 +1,4 @@
+using AntiCheater;
 using Moq;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
@@ -5,7 +6,7 @@ using NUnit.Framework.Legacy;
 namespace GenericSequenceGenerator.Tests;
 
 [TestFixture]
-public class ISequenceGeneratorTests
+public class ISequenceGeneratorTests() : AntiCheatingTest(CheatingDetectionParams.All)
 {
     [Test]
     public void FibonacciSequenceGenerator_Should_Generate_Correct_Sequence()

@@ -1,10 +1,11 @@
+using AntiCheater;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 
 namespace GenericSequenceGenerator.Tests;
 
 [TestFixture]
-public class CharSequenceGeneratorTests
+public class CharSequenceGeneratorTests() : AntiCheatingTest(CheatingDetectionParams.All)
 {
     [Test]
     public void FourthSequenceGenerator_Should_Generate_Correct_Sequence()

@@ -1,9 +1,10 @@
+using AntiCheater;
 using NUnit.Framework;
 
 namespace GenericSequenceGenerator.Tests;
 
 [TestFixture]
-public class DelegateSequenceGeneratorTests
+public class DelegateSequenceGeneratorTests() : AntiCheatingTest(CheatingDetectionParams.All)
 {
     [TestCase(10, new int[] { 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 })]
     public void GetNext_Should_Advance_Generator_In_Delegate_Fibonacci_Sequence(int count, int[] expected)

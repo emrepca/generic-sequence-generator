@@ -1,11 +1,13 @@
+using System.Collections;
 using System.Collections.ObjectModel;
 using NUnit.Framework;
 using System.Reflection;
+using AntiCheater;
 
 namespace GenericSequenceGenerator.Tests;
 
 [TestFixture]
-public class ReflectionTests
+public class ReflectionTests() : AntiCheatingTest(CheatingDetectionParams.All)
 {
     public static IEnumerable<Type> SequenceGeneratorTypes()
     {
@@ -16,6 +18,29 @@ public class ReflectionTests
             typeof(DoubleSequenceGenerator),
             typeof(CharSequenceGenerator),
             typeof(SequenceGenerator<>)
+        };
+    }
+
+    public static IEnumerable<Type> DerivedSequenceGenerators()
+    {
+        return new List<Type>
+        {
+            typeof(FibonacciSequenceGenerator),
+            typeof(IntegerSequenceGenerator),
+            typeof(DoubleSequenceGenerator),
+            typeof(CharSequenceGenerator),
+            typeof(DelegateSequenceGenerator<>),
+        };
+    }
+
+    public static IEnumerable<Type> NotGenericSequenceGenerators()
+    {
+        return new List<Type>
+        {
+            typeof(FibonacciSequenceGenerator),
+            typeof(IntegerSequenceGenerator),
+            typeof(DoubleSequenceGenerator),
+            typeof(CharSequenceGenerator),
         };
     }
 
@@ -86,58 +111,19 @@ public class ReflectionTests
         Assert.That(method!.IsAbstract, "Method 'GetNext' should be abstract.");
     }
 
-    [Test]
-    public void FibonacciSequenceGenerator_Should_Implement_GetNext()
+    [TestCaseSource(nameof(NotGenericSequenceGenerators))]
+    public void Integer_Double_Char_SequenceGenerator_Not_Generic(Type type)
     {
-        var type = typeof(FibonacciSequenceGenerator);
-        var method = type.GetMethod("GetNext", BindingFlags.NonPublic | BindingFlags.Instance);
-
-        Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in FibonacciSequenceGenerator.");
-        Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in FibonacciSequenceGenerator.");
+        Assert.That(!type.IsGenericType, $"{type.Name} is not generic.");
     }
 
-    [Test]
-    public void IntegerSequenceGenerator_Should_Implement_GetNext()
+    [TestCaseSource(nameof(DerivedSequenceGenerators))]
+    public void AllDerivedClasses_Should_Implement_GetNext_Method(Type type)
     {
-        var type = typeof(IntegerSequenceGenerator);
-        Assert.That(type.BaseType, Is.EqualTo(typeof(SequenceGenerator<int>)));
         var method = type.GetMethod("GetNext", BindingFlags.NonPublic | BindingFlags.Instance);
 
-        Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in IntegerSequenceGenerator.");
-        Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in IntegerSequenceGenerator.");
-    }
-
-    [Test]
-    public void DoubleSequenceGenerator_Should_Implement_GetNext()
-    {
-        var type = typeof(DoubleSequenceGenerator);
-        Assert.That(type.BaseType, Is.EqualTo(typeof(SequenceGenerator<double>)));
-        var method = type.GetMethod("GetNext", BindingFlags.NonPublic | BindingFlags.Instance);
-
-        Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in DoubleSequenceGenerator.");
-        Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in DoubleSequenceGenerator.");
-    }
-
-    [Test]
-    public void CharSequenceGenerator_Should_Implement_GetNext()
-    {
-        var type = typeof(CharSequenceGenerator);
-        Assert.That(type.BaseType, Is.EqualTo(typeof(SequenceGenerator<char>)));
-        var method = type.GetMethod("GetNext", BindingFlags.NonPublic | BindingFlags.Instance);
-
-        Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in CharSequenceGenerator.");
-        Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in CharSequenceGenerator.");
-    }
-
-    [Test]
-    public void DelegateSequenceGenerator_Should_Implement_GetNext()
-    {
-        var type = typeof(DelegateSequenceGenerator<>);
-        Assert.That(type.BaseType!.Name, Is.EqualTo(typeof(SequenceGenerator<>).Name));
-        var method = type.GetMethod("GetNext", BindingFlags.NonPublic | BindingFlags.Instance);
-
-        Assert.That(method, Is.Not.Null, "Method 'GetNext' is missing in DelegateSequenceGenerator.");
-        Assert.That(!method!.IsAbstract, "Method 'GetNext' should be implemented in DelegateSequenceGenerator.");
+        Assert.That(method, Is.Not.Null, $"Method 'GetNext' is missing in {type.Name}.");
+        Assert.That(!method!.IsAbstract, $"Method 'GetNext' should be implemented in {type.Name}.");
     }
 
     [Test]
@@ -146,8 +132,18 @@ public class ReflectionTests
         var type = typeof(DelegateSequenceGenerator<int>);
         var constructor = type.GetConstructor([typeof(int), typeof(int), typeof(Func<int, int, int>)]);
 
-        Assert.That(constructor, Is.Not.Null, "Constructor with Func<T, T, T> parameter is missing in DelegateSequenceGenerator.");
-        _ = (DelegateSequenceGenerator<int>)constructor!.Invoke(new object[] { 0, 1, (Func<int, int, int>)((a, b) => a + b) });
+        Assert.That(
+            constructor,
+            Is.Not.Null,
+            "Constructor with Func<T, T, T> parameter is missing in DelegateSequenceGenerator.");
+        _ = (DelegateSequenceGenerator<int>)constructor!.Invoke(
+            new object[] { 0, 1, (Func<int, int, int>)((a, b) => a + b) });
+    }
+
+    [TestCaseSource(nameof(SequenceGeneratorTypes))]
+    public void NoArrayOrGenericCollectionFields_In_SequenceGeneratorClassses(Type type)
+    {
+        AssertNoArrayOrGenericCollectionFields(type);
     }
 
     private static void AssertNoArrayOrGenericCollectionFields(Type type)
@@ -155,14 +151,10 @@ public class ReflectionTests
         var fields = type.GetFields(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
         foreach (var field in fields)
         {
-            Assert.That(!IsArrayOrGenericCollection(field.FieldType), $"Field of the type {type.Name} should not be an array or any generic collection type.");
+            Assert.That(
+                !IsArrayOrGenericCollection(field.FieldType),
+                $"Field of the type {type.Name} should not be an array or any generic collection type.");
         }
-    }
-
-    [Test, TestCaseSource(nameof(SequenceGeneratorTypes))]
-    public void NoArrayOrGenericCollectionFields_In_SequenceGenerator(Type type)
-    {
-        AssertNoArrayOrGenericCollectionFields(type);
     }
 
     private static bool IsArrayOrGenericCollection(Type fieldType)
@@ -181,7 +173,10 @@ public class ReflectionTests
                 genericTypeDefinition == typeof(Queue<>) ||
                 genericTypeDefinition == typeof(Stack<>) ||
                 genericTypeDefinition == typeof(LinkedList<>) ||
-                genericTypeDefinition == typeof(Collection<>))
+                genericTypeDefinition == typeof(Collection<>) ||
+                genericTypeDefinition == typeof(ReadOnlyCollection<>) ||
+                genericTypeDefinition == typeof(ReadOnlyDictionary<,>) ||
+                genericTypeDefinition == typeof(ArrayList))
             {
                 return true;
             }

@@ -24,4 +24,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="anticheater.conf\GenericSequenceGenerator.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="AntiCheater">
+      <HintPath>anticheater.conf\AntiCheater.dll</HintPath>
+    </Reference>
+  </ItemGroup>
 </Project>
