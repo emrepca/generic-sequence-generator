@@ -25,11 +25,11 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="anticheater.conf\GenericSequenceGenerator.csproj" />
-  </ItemGroup>
-  <ItemGroup>
     <Reference Include="AntiCheater">
       <HintPath>anticheater.conf\AntiCheater.dll</HintPath>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="anticheater.conf\" />
   </ItemGroup>
 </Project>
