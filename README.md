@@ -67,7 +67,7 @@ Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
 
 
 **Note**
-_The solution will not compile until all required types with required members are declared.  For a smoother development experience, we recommend initially declaring all necessary types and creating "stub methods" as follows:_
+_The solution will not compile until all required types with required members are implemented. For a smoother development experience, we recommend initially declaring all necessary types and creating "stub methods" as follows:_
 
 ```csharp
 public returnType MethodName(parameters list)
