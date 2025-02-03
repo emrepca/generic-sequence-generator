@@ -1,3 +1,3 @@
 namespace GenericSequenceGenerator;
 
-// TODO: Implement the ISequenceGenerator class.
+// TODO: Implement the ISequenceGenerator interface.
