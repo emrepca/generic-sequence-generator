@@ -55,7 +55,7 @@ Data for tests: `{1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834
 - Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
-  $`x_1 = a, x_2 = b, x_{n + 1} = (x_n +  x_{n - 1}) % 26 + 'A', n = 2, 3, ...,`$ where `a, b` - `char`.
+  $`x_1 = a, x_2 = b, x_{n + 1} = (x_n +  x_{n - 1}) % 26 + 'A', n = 2, 3, ...,`$ where $`a, b - char`$.
 
 Data for tests: `{'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'}, n = 10`
 
