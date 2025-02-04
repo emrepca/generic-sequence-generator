@@ -39,7 +39,7 @@ Implement a class library of generators of sequences of elements of various type
 
   $`x_1 = 1, x_2 = 2, x_{n + 1} = 6 x_n - 8 x_{n - 1}, n = 2, 3, ... ,`$.
 
-Data for tests: { 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, ,` n = 10`
+Data for tests: `{ 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, n = 10`
 
 ### 5. Double Sequence Generator Class
 - Create a class called `DoubleSequenceGenerator` that inherits from `SequenceGenerator<int>`.
@@ -48,7 +48,7 @@ Data for tests: { 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, ,` n = 10`
 
   $`x_1 = 1, x_2 = 2, x_{n + 1} = x_n +  x_{n - 1} / x_{n}, n = 2, 3, ...,`$.
 
-Data for tests: {1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834408211, 6.55785277425587, 7.42763417076325, 8.31053343902137},` n = 10`
+Data for tests: `{1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834408211, 6.55785277425587, 7.42763417076325, 8.31053343902137}, n = 10`
 
 ### 6. Char Sequence Generator Class
 - Create a class called `CharSequenceGenerator` that inherits from `SequenceGenerator<int>`.
@@ -57,7 +57,7 @@ Data for tests: {1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.703898344
 
   $`x_1 = a, x_2 = b, x_{n + 1} = (x_n +  x_{n - 1}) % 26 + 'A', n = 2, 3, ...,`$ where `a, b` - `char`.
 
-Data for tests: {'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'},` n = 10`
+Data for tests: `{'A', 'B', 'B', 'C', 'D', 'F', 'I', 'N', 'V', 'I'}, n = 10`
 
 ### 7. Generic Sequence Generator Class With Delegate
 
