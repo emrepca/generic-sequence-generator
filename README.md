@@ -28,7 +28,7 @@ Implement a class library of generators of sequences of elements of various type
 
 ### 3. Fibonacci Sequence Generator Class
 
-- Create a class called `FibonacciSequenceGenerator` that inherits from `SequenceGenerator<>`.
+- Create a class called `FibonacciSequenceGenerator` that inherits from `SequenceGenerator<int>`.
 - Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the next Fibonacci number based on the previous and current values. The Fibonacci sequence starts with two initial values (e.g., 0 and 1), and each subsequent number is the sum of the previous two.
 
@@ -42,7 +42,7 @@ Implement a class library of generators of sequences of elements of various type
 Data for tests: `{ 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, n = 10`
 
 ### 5. Double Sequence Generator Class
-- Create a class called `DoubleSequenceGenerator` that inherits from `SequenceGenerator<>`.
+- Create a class called `DoubleSequenceGenerator` that inherits from `SequenceGenerator<double>`.
 - Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
@@ -51,7 +51,7 @@ Data for tests: `{ 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 }, n = 10`
 Data for tests: `{1, 2, 2.5, 3.3, 4.05757575757576, 4.87086926018965, 5.70389834408211, 6.55785277425587, 7.42763417076325, 8.31053343902137}, n = 10`
 
 ### 6. Char Sequence Generator Class
-- Create a class called `CharSequenceGenerator` that inherits from `SequenceGenerator<>`.
+- Create a class called `CharSequenceGenerator` that inherits from `SequenceGenerator<char>`.
 - Provide a constructor that initializes two first values of the sequence.
 - Implement the `GetNext()` method to generate the elements of the sequence based the following rule:
 
