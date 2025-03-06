@@ -7,4 +7,6 @@ public interface ISequenceGenerator<out T>
     T Current { get; }
 
     T Next { get; }
+
+    char GetNext();
 }

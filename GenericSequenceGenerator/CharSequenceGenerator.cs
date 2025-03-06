@@ -7,24 +7,21 @@ namespace GenericSequenceGenerator
         {
         }
 
+        public new char Next => this.GetNext();
+
         public override char GetNext()
         {
-            int diff = this.Current - this.Previous;
+            int previousCharValue = this.Previous - 'A';
+            int currentCharValue = this.Current - 'A';
 
-            char nextChar = (char)(this.Current + diff);
+            int nextCharValue = (previousCharValue + currentCharValue) % 26;
 
-            if (nextChar > 'Z')
-            {
-                nextChar = 'A';
-            }
-            else if (nextChar < 'A')
-            {
-                nextChar = 'Z';
-            }
+            char nextChar = (char)(nextCharValue + 'A');
+
+            this.Previous = this.Current;
+            this.Current = nextChar;
 
             return nextChar;
         }
-
-        public char Next => this.GetNext();
     }
 }
