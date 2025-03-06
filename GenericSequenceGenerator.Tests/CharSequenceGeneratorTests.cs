@@ -70,10 +70,10 @@ public class CharSequenceGeneratorTests() : AntiCheatingTest(CheatingDetectionPa
             'K',
             'L',
             'V',
+            'Q',
             'G',
-            'B',
-            'H',
-            'I'
+            'M',
+            'Y'
         };
 
         var actualSequence = new List<char> { generator.Previous, generator.Current };
