@@ -1,3 +1,10 @@
 namespace GenericSequenceGenerator;
 
-// TODO: Implement the ISequenceGenerator interface.
+public interface ISequenceGenerator<out T>
+{
+    T Previous { get; }
+
+    T Current { get; }
+
+    T Next { get; }
+}
