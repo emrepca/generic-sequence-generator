@@ -17,7 +17,7 @@ namespace GenericSequenceGenerator
 
         public T Previous { get; protected set; }
 
-        public T Current { get; set; }
+        public T Current { get; protected set; }
 
         public int Count { get; private set; } = 2;
 
