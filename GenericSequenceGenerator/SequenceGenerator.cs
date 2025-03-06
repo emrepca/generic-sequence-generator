@@ -10,6 +10,11 @@ public abstract class SequenceGenerator<T>(T first, T second) : ISequenceGenerat
 
     public abstract T GetNext();
 
+    char ISequenceGenerator<T>.GetNext()
+    {
+        throw new NotImplementedException();
+    }
+
     public T Next
     {
         get
